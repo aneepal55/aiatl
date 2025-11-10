@@ -1,0 +1,256 @@
+:root {
+  color-scheme: light dark;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #0f172a;
+  background-color: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #e0f2fe, transparent 55%),
+    radial-gradient(circle at bottom right, #fef9c3, transparent 45%);
+}
+
+#root {
+  flex: 1;
+  display: flex;
+}
+
+.app-shell {
+  margin: auto;
+  width: min(960px, 92vw);
+  padding: 3rem 0 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+header {
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: #0b1120;
+}
+
+.subtitle {
+  margin: 0.75rem auto 0;
+  max-width: 52ch;
+  color: #475569;
+}
+
+.panel {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  color: #0f172a;
+}
+
+.reminder-form fieldset {
+  border: none;
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.reminder-form label {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.reminder-form textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.reminder-form textarea,
+.reminder-form input,
+.reminder-form select {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid #cbd5f5;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  background: #f8fafc;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reminder-form textarea:focus,
+.reminder-form input:focus,
+.reminder-form select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  background: #fff;
+}
+
+button {
+  cursor: pointer;
+  border-radius: 999px;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button.primary {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  box-shadow: 0 12px 25px rgba(37, 99, 235, 0.25);
+}
+
+button.primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+  box-shadow: none;
+}
+
+button.ghost {
+  background: transparent;
+  border: 1px solid #94a3b8;
+  color: #1e293b;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+}
+
+.helper {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin: -0.5rem 0 0;
+}
+
+.error {
+  color: #b91c1c;
+  background: #fee2e2;
+  padding: 0.5rem 0.75rem;
+  border-radius: 12px;
+  margin: 0;
+}
+
+.reminder-list {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.reminder-card {
+  border: 1px solid #dbeafe;
+  background: rgba(241, 245, 249, 0.8);
+  border-radius: 20px;
+  padding: 1.25rem 1.5rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.reminder-card__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.reminder-card__title {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.status {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+}
+
+.status.pending {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.status.playing {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.status.done {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status.error {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.reminder-card__meta {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  color: #475569;
+}
+
+.meta-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+}
+
+.reminder-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.empty {
+  margin: 0;
+  color: #64748b;
+}
+
+@media (max-width: 720px) {
+  .app-shell {
+    padding-top: 2rem;
+    gap: 2rem;
+  }
+
+  .panel {
+    padding: 1.5rem;
+  }
+
+  .reminder-card {
+    padding: 1rem 1.25rem;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .reminder-card__actions {
+    flex-direction: column;
+  }
+}
